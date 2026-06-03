@@ -1,0 +1,1456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Amazing Slim Caffè Macchiato — Your 30-Second Morning Ritual</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&family=Jost:wght@300;400;500;600;700&family=Bebas+Neue&display=swap" rel="stylesheet">
+<style>
+:root {
+  --espresso:   #0f0700;
+  --roast:      #1e0c00;
+  --mahogany:   #3a1500;
+  --caramel:    #b8732a;
+  --gold:       #d4a84b;
+  --cream:      #f7edd8;
+  --foam:       #fdf8f0;
+  --blush:      #fff5e8;
+  --muted-text: #7a5c3a;
+  --body-text:  #2a1505;
+  --white:      #ffffff;
+  --border:     rgba(184,115,42,0.2);
+  --grain-url:  url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='512' height='512' filter='url(%23n)' opacity='0.08'/%3E%3C/svg%3E");
+}
+
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Jost', sans-serif;
+  background: var(--foam);
+  color: var(--body-text);
+  overflow-x: hidden;
+}
+
+/* ── GRAIN OVERLAY ── */
+body::before {
+  content:'';
+  position:fixed;
+  inset:0;
+  background-image: var(--grain-url);
+  background-size: 200px;
+  opacity:0.35;
+  pointer-events:none;
+  z-index:9999;
+}
+
+/* ── ANNOUNCEMENT BAR ── */
+.announce {
+  background: var(--caramel);
+  color: var(--white);
+  text-align:center;
+  padding:0.6rem 1rem;
+  font-size:0.78rem;
+  font-weight:600;
+  letter-spacing:0.12em;
+  text-transform:uppercase;
+}
+.announce span { margin:0 0.8rem; opacity:0.6; }
+
+/* ── NAV ── */
+nav {
+  background: var(--espresso);
+  padding:1.1rem 2rem;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  position:sticky;
+  top:0;
+  z-index:500;
+  border-bottom:1px solid rgba(184,115,42,0.3);
+}
+.nav-logo {
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.3rem;
+  font-weight:600;
+  color:var(--cream);
+  letter-spacing:0.05em;
+}
+.nav-logo em { color:var(--gold); font-style:italic; }
+.nav-cta {
+  background:var(--caramel);
+  color:var(--white);
+  border:none;
+  padding:0.55rem 1.4rem;
+  border-radius:2rem;
+  font-family:'Jost',sans-serif;
+  font-size:0.78rem;
+  font-weight:700;
+  letter-spacing:0.1em;
+  text-transform:uppercase;
+  cursor:pointer;
+  transition:background 0.25s, transform 0.2s;
+  text-decoration:none;
+}
+.nav-cta:hover { background:var(--gold); transform:translateY(-1px); }
+
+/* ── HERO ── */
+.hero {
+  background: var(--espresso);
+  background-image:
+    radial-gradient(ellipse 80% 60% at 15% 50%, rgba(184,115,42,0.22) 0%, transparent 65%),
+    radial-gradient(ellipse 60% 80% at 85% 20%, rgba(58,21,0,0.8) 0%, transparent 60%),
+    radial-gradient(ellipse 40% 40% at 50% 100%, rgba(212,168,75,0.1) 0%, transparent 70%);
+  min-height: 92vh;
+  display:grid;
+  grid-template-columns: 1fr 1fr;
+  align-items:center;
+  gap:0;
+  overflow:hidden;
+  position:relative;
+}
+
+.hero-bg-text {
+  position:absolute;
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(10rem,20vw,22rem);
+  color:rgba(255,255,255,0.025);
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  white-space:nowrap;
+  pointer-events:none;
+  letter-spacing:-0.02em;
+  line-height:1;
+}
+
+.hero-left {
+  padding:5rem 3rem 5rem 5%;
+  position:relative;
+  z-index:2;
+}
+
+.hero-eyebrow {
+  display:inline-flex;
+  align-items:center;
+  gap:0.5rem;
+  font-size:0.72rem;
+  font-weight:700;
+  letter-spacing:0.2em;
+  text-transform:uppercase;
+  color:var(--gold);
+  margin-bottom:1.5rem;
+}
+.hero-eyebrow::before, .hero-eyebrow::after {
+  content:'';
+  display:block;
+  height:1px;
+  width:24px;
+  background:var(--gold);
+  opacity:0.6;
+}
+
+.hero h1 {
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(2.8rem,5.5vw,5.2rem);
+  font-weight:700;
+  color:var(--cream);
+  line-height:1.08;
+  margin-bottom:1.5rem;
+  letter-spacing:-0.01em;
+}
+.hero h1 em {
+  font-style:italic;
+  color:var(--gold);
+  display:block;
+}
+
+.hero-sub {
+  font-size:1rem;
+  color:rgba(247,237,216,0.65);
+  max-width:440px;
+  line-height:1.75;
+  margin-bottom:2.5rem;
+  font-weight:300;
+}
+
+.hero-badges {
+  display:flex;
+  flex-wrap:wrap;
+  gap:0.5rem;
+  margin-bottom:2.5rem;
+}
+.hero-badge {
+  background:rgba(184,115,42,0.15);
+  border:1px solid rgba(184,115,42,0.35);
+  color:var(--gold);
+  padding:0.35rem 0.9rem;
+  border-radius:2rem;
+  font-size:0.72rem;
+  font-weight:600;
+  letter-spacing:0.1em;
+  text-transform:uppercase;
+}
+
+.hero-cta-group { display:flex; align-items:center; gap:1.2rem; flex-wrap:wrap; }
+
+.btn-primary {
+  background:linear-gradient(135deg, var(--caramel), var(--gold));
+  color:var(--white);
+  border:none;
+  padding:1rem 2.4rem;
+  border-radius:3rem;
+  font-family:'Jost',sans-serif;
+  font-size:0.9rem;
+  font-weight:700;
+  letter-spacing:0.08em;
+  text-transform:uppercase;
+  cursor:pointer;
+  text-decoration:none;
+  display:inline-block;
+  box-shadow:0 8px 30px rgba(184,115,42,0.4);
+  transition:transform 0.25s, box-shadow 0.25s;
+  position:relative;
+  overflow:hidden;
+}
+.btn-primary::after {
+  content:'';
+  position:absolute;
+  inset:0;
+  background:linear-gradient(135deg,rgba(255,255,255,0.15),transparent);
+  opacity:0;
+  transition:opacity 0.25s;
+}
+.btn-primary:hover { transform:translateY(-3px); box-shadow:0 14px 40px rgba(184,115,42,0.5); }
+.btn-primary:hover::after { opacity:1; }
+
+.hero-trust {
+  font-size:0.78rem;
+  color:rgba(247,237,216,0.45);
+  font-weight:400;
+  letter-spacing:0.05em;
+}
+
+.hero-right {
+  position:relative;
+  height:100%;
+  min-height:92vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+}
+
+/* Product visual placeholder — rich atmospheric */
+.hero-product-visual {
+  width:100%;
+  height:100%;
+  position:absolute;
+  inset:0;
+  background:
+    radial-gradient(ellipse 70% 70% at 50% 55%, rgba(184,115,42,0.18) 0%, transparent 70%),
+    linear-gradient(160deg, rgba(58,21,0,0.6) 0%, var(--espresso) 100%);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.product-mockup {
+  position:relative;
+  z-index:3;
+  text-align:center;
+}
+
+/* Animated coffee rings */
+.coffee-ring {
+  position:absolute;
+  border-radius:50%;
+  border:1px solid rgba(184,115,42,0.2);
+  animation:pulse-ring 4s ease-in-out infinite;
+}
+.ring-1 { width:280px; height:280px; top:50%; left:50%; transform:translate(-50%,-50%); animation-delay:0s; }
+.ring-2 { width:400px; height:400px; top:50%; left:50%; transform:translate(-50%,-50%); animation-delay:0.8s; }
+.ring-3 { width:520px; height:520px; top:50%; left:50%; transform:translate(-50%,-50%); animation-delay:1.6s; }
+@keyframes pulse-ring {
+  0%,100% { opacity:0.3; transform:translate(-50%,-50%) scale(1); }
+  50% { opacity:0.08; transform:translate(-50%,-50%) scale(1.03); }
+}
+
+.product-box-art {
+  width:220px;
+  height:300px;
+  background:linear-gradient(160deg, var(--mahogany) 0%, #5c2800 50%, var(--mahogany) 100%);
+  border-radius:16px;
+  position:relative;
+  box-shadow:
+    0 30px 80px rgba(0,0,0,0.6),
+    inset 0 1px 0 rgba(255,255,255,0.1),
+    0 0 60px rgba(184,115,42,0.15);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:0.8rem;
+  animation:float 6s ease-in-out infinite;
+  border:1px solid rgba(184,115,42,0.3);
+}
+@keyframes float {
+  0%,100% { transform:translateY(0px) rotate(-2deg); }
+  50% { transform:translateY(-14px) rotate(-2deg); }
+}
+.product-box-art::before {
+  content:'';
+  position:absolute;
+  inset:0;
+  background:linear-gradient(135deg,rgba(212,168,75,0.12) 0%,transparent 60%);
+  border-radius:16px;
+}
+.product-name-art {
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.3rem;
+  font-weight:700;
+  color:var(--cream);
+  text-align:center;
+  line-height:1.2;
+  position:relative;
+  z-index:1;
+  padding:0 1rem;
+}
+.product-name-art em { color:var(--gold); font-style:italic; display:block; font-size:1.6rem; }
+.product-coffee-icon {
+  font-size:3rem;
+  position:relative;
+  z-index:1;
+  animation:steam 3s ease-in-out infinite;
+}
+@keyframes steam {
+  0%,100% { transform:translateY(0); }
+  50% { transform:translateY(-5px); }
+}
+.product-label-art {
+  font-size:0.55rem;
+  font-weight:700;
+  letter-spacing:0.2em;
+  text-transform:uppercase;
+  color:var(--gold);
+  opacity:0.7;
+  position:relative;
+  z-index:1;
+}
+
+/* Steam wisps */
+.steam-warp {
+  position:absolute;
+  top:-60px;
+  left:50%;
+  transform:translateX(-50%);
+  display:flex;
+  gap:12px;
+}
+.steam-warp span {
+  display:block;
+  width:3px;
+  border-radius:4px;
+  background:linear-gradient(to top, rgba(247,237,216,0.5), transparent);
+  animation:steam-rise 2.5s ease-in-out infinite;
+}
+.steam-warp span:nth-child(1) { height:40px; animation-delay:0s; }
+.steam-warp span:nth-child(2) { height:55px; animation-delay:0.4s; }
+.steam-warp span:nth-child(3) { height:35px; animation-delay:0.8s; }
+@keyframes steam-rise {
+  0% { opacity:0; transform:translateY(0) scaleX(1); }
+  30% { opacity:0.8; }
+  100% { opacity:0; transform:translateY(-30px) scaleX(1.5); }
+}
+
+/* Stars */
+.hero-stars {
+  display:flex;
+  align-items:center;
+  gap:0.5rem;
+  margin-top:2rem;
+}
+.stars { color:var(--gold); font-size:1rem; letter-spacing:2px; }
+.star-count { font-size:0.8rem; color:rgba(247,237,216,0.5); }
+
+/* ── SOCIAL PROOF STRIP ── */
+.proof-strip {
+  background: var(--roast);
+  padding:1.2rem 2rem;
+  display:flex;
+  gap:2rem;
+  justify-content:center;
+  flex-wrap:wrap;
+  border-top:1px solid rgba(184,115,42,0.2);
+  border-bottom:1px solid rgba(184,115,42,0.2);
+}
+.proof-item {
+  display:flex;
+  align-items:center;
+  gap:0.5rem;
+  font-size:0.78rem;
+  font-weight:600;
+  color:rgba(247,237,216,0.7);
+  letter-spacing:0.06em;
+  text-transform:uppercase;
+}
+.proof-item .icon { font-size:1rem; }
+
+/* ── SECTIONS SHARED ── */
+.section { padding:6rem 5%; }
+.section-alt { background:var(--blush); }
+.section-dark { background:var(--espresso); }
+
+.container { max-width:1080px; margin:0 auto; }
+
+.eyebrow {
+  font-size:0.72rem;
+  font-weight:700;
+  letter-spacing:0.25em;
+  text-transform:uppercase;
+  color:var(--caramel);
+  margin-bottom:0.7rem;
+}
+.eyebrow-light { color:var(--gold); }
+
+.display-heading {
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(2rem,4.5vw,3.8rem);
+  font-weight:700;
+  color:var(--body-text);
+  line-height:1.12;
+  margin-bottom:1.2rem;
+}
+.display-heading em { font-style:italic; color:var(--caramel); }
+.display-heading-light { color:var(--cream); }
+.display-heading-light em { color:var(--gold); }
+
+.body-text {
+  font-size:1rem;
+  color:var(--muted-text);
+  line-height:1.8;
+  max-width:620px;
+  font-weight:300;
+}
+.body-text-light { color:rgba(247,237,216,0.65); }
+
+/* ── VSL SECTION ── */
+.vsl-section {
+  background: var(--roast);
+  background-image: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(184,115,42,0.15) 0%, transparent 70%);
+  padding:6rem 5%;
+  text-align:center;
+}
+.vsl-container { max-width:800px; margin:0 auto; }
+.vsl-frame {
+  margin-top:2.5rem;
+  border-radius:16px;
+  overflow:hidden;
+  box-shadow:0 40px 100px rgba(0,0,0,0.6), 0 0 0 1px rgba(184,115,42,0.3);
+  position:relative;
+  background:var(--espresso);
+  aspect-ratio:16/9;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.vsl-placeholder {
+  text-align:center;
+  color:rgba(247,237,216,0.4);
+}
+.vsl-play-btn {
+  width:80px;
+  height:80px;
+  border-radius:50%;
+  background:linear-gradient(135deg,var(--caramel),var(--gold));
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  margin:0 auto 1rem;
+  font-size:1.8rem;
+  cursor:pointer;
+  box-shadow:0 8px 30px rgba(184,115,42,0.5);
+  transition:transform 0.2s;
+}
+.vsl-play-btn:hover { transform:scale(1.08); }
+.vsl-placeholder p { font-size:0.8rem; letter-spacing:0.1em; text-transform:uppercase; }
+
+/* ── PROBLEM SECTION ── */
+.problem-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:4rem;
+  align-items:center;
+  margin-top:1rem;
+}
+.problem-visual {
+  position:relative;
+  height:420px;
+  border-radius:20px;
+  overflow:hidden;
+  background:linear-gradient(160deg, var(--cream) 0%, #edd8b4 100%);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.chaos-cards {
+  position:absolute;
+  inset:0;
+  display:flex;
+  flex-direction:column;
+  gap:0.7rem;
+  padding:1.5rem;
+  justify-content:center;
+}
+.chaos-card {
+  background:var(--white);
+  border-radius:10px;
+  padding:0.8rem 1rem;
+  font-size:0.82rem;
+  color:var(--body-text);
+  display:flex;
+  align-items:center;
+  gap:0.7rem;
+  box-shadow:0 3px 12px rgba(0,0,0,0.08);
+  border-left:3px solid var(--caramel);
+  animation:slide-in 0.5s ease both;
+}
+.chaos-card .cc-icon { font-size:1.2rem; }
+@keyframes slide-in {
+  from { opacity:0; transform:translateX(-20px); }
+  to { opacity:1; transform:translateX(0); }
+}
+
+/* ── BENEFITS ── */
+.benefits-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:1.5rem;
+  margin-top:3rem;
+}
+.benefit-card {
+  background:var(--white);
+  border-radius:16px;
+  padding:2rem 1.5rem;
+  text-align:center;
+  border:1px solid var(--border);
+  transition:transform 0.3s, box-shadow 0.3s;
+  position:relative;
+  overflow:hidden;
+}
+.benefit-card::before {
+  content:'';
+  position:absolute;
+  top:0;
+  left:0;
+  right:0;
+  height:3px;
+  background:linear-gradient(90deg,var(--caramel),var(--gold));
+}
+.benefit-card:hover { transform:translateY(-6px); box-shadow:0 20px 50px rgba(184,115,42,0.12); }
+.benefit-icon {
+  font-size:2.5rem;
+  margin-bottom:1rem;
+  display:block;
+}
+.benefit-title {
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.3rem;
+  font-weight:700;
+  color:var(--body-text);
+  margin-bottom:0.6rem;
+}
+.benefit-desc {
+  font-size:0.88rem;
+  color:var(--muted-text);
+  line-height:1.7;
+  font-weight:300;
+}
+
+/* ── HOW IT WORKS ── */
+.steps-row {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:0;
+  margin-top:3.5rem;
+  position:relative;
+}
+.steps-row::before {
+  content:'';
+  position:absolute;
+  top:36px;
+  left:12.5%;
+  right:12.5%;
+  height:1px;
+  background:linear-gradient(90deg,transparent,var(--caramel),transparent);
+}
+.step {
+  text-align:center;
+  padding:0 1rem;
+  position:relative;
+}
+.step-num {
+  width:72px;
+  height:72px;
+  border-radius:50%;
+  background:var(--espresso);
+  color:var(--gold);
+  font-family:'Bebas Neue',sans-serif;
+  font-size:1.8rem;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  margin:0 auto 1.2rem;
+  border:2px solid rgba(184,115,42,0.3);
+  position:relative;
+  z-index:2;
+}
+.step-icon { font-size:1.6rem; }
+.step-title {
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.15rem;
+  font-weight:700;
+  color:var(--cream);
+  margin-bottom:0.5rem;
+}
+.step-desc { font-size:0.82rem; color:rgba(247,237,216,0.55); line-height:1.6; font-weight:300; }
+
+/* ── INGREDIENTS / FEATURE STRIP ── */
+.feature-strip {
+  background:var(--cream);
+  padding:3rem 5%;
+  border-top:1px solid var(--border);
+  border-bottom:1px solid var(--border);
+}
+.feature-strip-inner {
+  max-width:1080px;
+  margin:0 auto;
+  display:flex;
+  gap:2rem;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+}
+.feature-item {
+  display:flex;
+  align-items:center;
+  gap:0.8rem;
+  font-size:0.85rem;
+  font-weight:600;
+  color:var(--body-text);
+  letter-spacing:0.04em;
+}
+.feature-item .fi-icon { font-size:1.4rem; }
+
+/* ── TESTIMONIALS ── */
+.testimonials-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:1.5rem;
+  margin-top:3rem;
+}
+.testi-card {
+  background:var(--white);
+  border-radius:16px;
+  padding:2rem;
+  border:1px solid var(--border);
+  position:relative;
+  transition:transform 0.3s;
+}
+.testi-card:hover { transform:translateY(-4px); }
+.testi-card::before {
+  content:'"';
+  position:absolute;
+  top:-0.5rem;
+  left:1.5rem;
+  font-family:'Cormorant Garamond',serif;
+  font-size:5rem;
+  color:var(--gold);
+  opacity:0.3;
+  line-height:1;
+}
+.testi-stars { color:var(--gold); font-size:0.9rem; letter-spacing:2px; margin-bottom:0.8rem; }
+.testi-text {
+  font-size:0.93rem;
+  color:var(--body-text);
+  line-height:1.75;
+  margin-bottom:1.2rem;
+  font-style:italic;
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.05rem;
+}
+.testi-author {
+  display:flex;
+  align-items:center;
+  gap:0.7rem;
+}
+.testi-avatar {
+  width:42px;
+  height:42px;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:1.3rem;
+  flex-shrink:0;
+}
+.testi-name { font-weight:700; font-size:0.85rem; color:var(--body-text); }
+.testi-role { font-size:0.75rem; color:var(--muted-text); }
+.testi-verified {
+  display:inline-block;
+  background:rgba(184,115,42,0.1);
+  color:var(--caramel);
+  font-size:0.65rem;
+  font-weight:700;
+  letter-spacing:0.1em;
+  text-transform:uppercase;
+  padding:0.2rem 0.6rem;
+  border-radius:2rem;
+  margin-top:0.3rem;
+}
+
+/* ── PRODUCT FEATURE ── */
+.product-feature-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:5rem;
+  align-items:center;
+}
+.product-feature-img {
+  position:relative;
+  height:500px;
+  border-radius:24px;
+  background:linear-gradient(160deg, var(--mahogany) 0%, #6b3000 60%, var(--mahogany) 100%);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  box-shadow:0 30px 80px rgba(0,0,0,0.3);
+  border:1px solid rgba(184,115,42,0.2);
+  overflow:hidden;
+}
+.product-feature-img::before {
+  content:'';
+  position:absolute;
+  inset:0;
+  background:radial-gradient(ellipse 70% 70% at 50% 50%, rgba(184,115,42,0.15) 0%, transparent 70%);
+}
+.product-center-art {
+  text-align:center;
+  position:relative;
+  z-index:2;
+}
+.product-center-art .big-icon { font-size:6rem; animation:float 5s ease-in-out infinite; display:block; }
+.product-center-art .art-name {
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.8rem;
+  color:var(--cream);
+  font-weight:700;
+  margin-top:1rem;
+  line-height:1.2;
+}
+.product-center-art .art-name em { color:var(--gold); font-style:italic; }
+.product-center-art .art-sub {
+  font-size:0.7rem;
+  letter-spacing:0.25em;
+  text-transform:uppercase;
+  color:rgba(247,237,216,0.4);
+  margin-top:0.5rem;
+}
+
+.feature-list { list-style:none; display:flex; flex-direction:column; gap:1.2rem; margin-top:2rem; }
+.feature-list-item {
+  display:flex;
+  align-items:flex-start;
+  gap:1rem;
+  font-size:0.95rem;
+  color:var(--body-text);
+  line-height:1.6;
+}
+.fl-check {
+  width:24px;
+  height:24px;
+  background:linear-gradient(135deg,var(--caramel),var(--gold));
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-shrink:0;
+  font-size:0.7rem;
+  color:var(--white);
+  margin-top:0.1rem;
+}
+
+/* ── ORDER BOX ── */
+.order-section {
+  background:var(--espresso);
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% 100%, rgba(184,115,42,0.12) 0%, transparent 70%);
+  padding:7rem 5%;
+  text-align:center;
+}
+.order-box {
+  max-width:680px;
+  margin:3rem auto 0;
+  background:rgba(255,255,255,0.04);
+  border:1px solid rgba(184,115,42,0.25);
+  border-radius:24px;
+  padding:3rem;
+  backdrop-filter:blur(10px);
+}
+.order-product-name {
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.6rem;
+  font-weight:700;
+  color:var(--cream);
+  margin-bottom:0.4rem;
+}
+.order-product-name em { color:var(--gold); font-style:italic; }
+.order-sub { font-size:0.85rem; color:rgba(247,237,216,0.45); margin-bottom:2rem; letter-spacing:0.05em; }
+.price-row {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:1rem;
+  margin-bottom:1.5rem;
+}
+.price-main {
+  font-family:'Bebas Neue',sans-serif;
+  font-size:3.5rem;
+  color:var(--cream);
+  line-height:1;
+}
+.price-badge {
+  background:rgba(184,115,42,0.2);
+  border:1px solid rgba(184,115,42,0.4);
+  color:var(--gold);
+  padding:0.3rem 0.8rem;
+  border-radius:2rem;
+  font-size:0.72rem;
+  font-weight:700;
+  letter-spacing:0.1em;
+  text-transform:uppercase;
+}
+.btn-order {
+  display:block;
+  width:100%;
+  background:linear-gradient(135deg,var(--caramel),var(--gold));
+  color:var(--white);
+  border:none;
+  padding:1.2rem 2rem;
+  border-radius:3rem;
+  font-family:'Jost',sans-serif;
+  font-size:1rem;
+  font-weight:700;
+  letter-spacing:0.1em;
+  text-transform:uppercase;
+  cursor:pointer;
+  box-shadow:0 10px 35px rgba(184,115,42,0.4);
+  transition:transform 0.25s, box-shadow 0.25s;
+  text-decoration:none;
+  margin-bottom:1rem;
+}
+.btn-order:hover { transform:translateY(-3px); box-shadow:0 16px 50px rgba(184,115,42,0.5); }
+.order-guarantee {
+  font-size:0.78rem;
+  color:rgba(247,237,216,0.35);
+  letter-spacing:0.05em;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:0.4rem;
+  margin-top:1.2rem;
+}
+.order-trust-row {
+  display:flex;
+  gap:1rem;
+  justify-content:center;
+  margin-top:1.5rem;
+  flex-wrap:wrap;
+}
+.order-trust-item {
+  display:flex;
+  align-items:center;
+  gap:0.4rem;
+  font-size:0.73rem;
+  color:rgba(247,237,216,0.4);
+  font-weight:500;
+  letter-spacing:0.05em;
+}
+
+/* ── FAQ ── */
+.faq-list { max-width:720px; margin:2.5rem auto 0; }
+.faq-item {
+  border-bottom:1px solid var(--border);
+  overflow:hidden;
+}
+.faq-q {
+  padding:1.2rem 0;
+  font-weight:600;
+  font-size:0.95rem;
+  cursor:pointer;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  color:var(--body-text);
+  transition:color 0.2s;
+  user-select:none;
+}
+.faq-q:hover { color:var(--caramel); }
+.faq-q .arrow {
+  font-size:1.2rem;
+  transition:transform 0.3s;
+  color:var(--caramel);
+  flex-shrink:0;
+}
+.faq-item.open .faq-q .arrow { transform:rotate(45deg); }
+.faq-a {
+  max-height:0;
+  overflow:hidden;
+  transition:max-height 0.4s ease, padding 0.3s;
+  font-size:0.9rem;
+  color:var(--muted-text);
+  line-height:1.75;
+  font-weight:300;
+}
+.faq-item.open .faq-a { max-height:300px; padding-bottom:1.2rem; }
+
+/* ── FOOTER ── */
+footer {
+  background:var(--espresso);
+  border-top:1px solid rgba(184,115,42,0.15);
+  padding:3rem 5%;
+  text-align:center;
+}
+.footer-logo {
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.5rem;
+  font-weight:600;
+  color:var(--cream);
+  margin-bottom:1rem;
+}
+.footer-logo em { color:var(--gold); font-style:italic; }
+.footer-links {
+  display:flex;
+  gap:1.5rem;
+  justify-content:center;
+  margin-bottom:1.5rem;
+  flex-wrap:wrap;
+}
+.footer-links a {
+  font-size:0.75rem;
+  color:rgba(247,237,216,0.35);
+  text-decoration:none;
+  letter-spacing:0.1em;
+  text-transform:uppercase;
+  transition:color 0.2s;
+}
+.footer-links a:hover { color:var(--gold); }
+.footer-disclaimer {
+  font-size:0.7rem;
+  color:rgba(247,237,216,0.2);
+  max-width:700px;
+  margin:0 auto;
+  line-height:1.7;
+}
+
+/* ── STICKY BOTTOM CTA (mobile) ── */
+.sticky-cta {
+  display:none;
+  position:fixed;
+  bottom:0;
+  left:0;
+  right:0;
+  z-index:400;
+  background:var(--espresso);
+  border-top:1px solid rgba(184,115,42,0.3);
+  padding:0.9rem 1.5rem;
+  align-items:center;
+  justify-content:space-between;
+  gap:1rem;
+}
+.sticky-cta-text { font-size:0.82rem; color:var(--cream); font-weight:500; }
+.sticky-cta-text span { color:var(--gold); }
+.sticky-cta-btn {
+  background:linear-gradient(135deg,var(--caramel),var(--gold));
+  color:var(--white);
+  border:none;
+  padding:0.7rem 1.5rem;
+  border-radius:2rem;
+  font-size:0.8rem;
+  font-weight:700;
+  letter-spacing:0.08em;
+  text-transform:uppercase;
+  cursor:pointer;
+  white-space:nowrap;
+  text-decoration:none;
+}
+
+/* ── SCROLL REVEAL ── */
+.reveal {
+  opacity:0;
+  transform:translateY(28px);
+  transition:opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.visible { opacity:1; transform:translateY(0); }
+
+/* ── RESPONSIVE ── */
+@media (max-width:860px) {
+  .hero { grid-template-columns:1fr; min-height:auto; }
+  .hero-left { padding:4rem 5%; text-align:center; }
+  .hero-badges { justify-content:center; }
+  .hero-cta-group { justify-content:center; }
+  .hero-sub { margin:0 auto 2rem; }
+  .hero-right { min-height:360px; }
+  .problem-grid { grid-template-columns:1fr; }
+  .benefits-grid { grid-template-columns:1fr 1fr; }
+  .testimonials-grid { grid-template-columns:1fr; }
+  .steps-row { grid-template-columns:1fr 1fr; }
+  .steps-row::before { display:none; }
+  .product-feature-grid { grid-template-columns:1fr; }
+  .product-feature-img { height:300px; }
+  .sticky-cta { display:flex; }
+  body { padding-bottom:80px; }
+}
+@media (max-width:560px) {
+  .benefits-grid { grid-template-columns:1fr; }
+  .steps-row { grid-template-columns:1fr 1fr; }
+  .ads-grid { grid-template-columns:1fr; }
+  .order-box { padding:2rem 1.2rem; }
+  .proof-strip { gap:1rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- ── ANNOUNCEMENT ── -->
+<div class="announce">
+  Free Shipping On All Orders &nbsp;<span>|</span>&nbsp; ☕ 30-Second Morning Ritual &nbsp;<span>|</span>&nbsp; Order Today
+</div>
+
+<!-- ── NAV ── -->
+<nav>
+  <div class="nav-logo">Amazing Slim <em>Caffè Macchiato</em></div>
+  <a href="#order" class="nav-cta">Order Now</a>
+</nav>
+
+<!-- ── HERO ── -->
+<section class="hero">
+  <div class="hero-bg-text">CAFFÈ</div>
+
+  <div class="hero-left">
+    <p class="hero-eyebrow">The Morning Ritual You'll Actually Keep</p>
+    <h1>Rich Café Coffee.<br><em>In 30 Seconds Flat.</em></h1>
+    <p class="hero-sub">Amazing Slim Caffè Macchiato fits perfectly into your busiest mornings — no machine, no mess, no compromise on flavor.</p>
+    <div class="hero-badges">
+      <span class="hero-badge">☕ Rich Macchiato Flavor</span>
+      <span class="hero-badge">⚡ 30-Second Prep</span>
+      <span class="hero-badge">👜 Take Anywhere</span>
+      <span class="hero-badge">✨ No Machine Needed</span>
+    </div>
+    <div class="hero-cta-group">
+      <a href="#order" class="btn-primary">Get Yours Today →</a>
+      <span class="hero-trust">Loved by 10,000+ coffee lovers</span>
+    </div>
+    <div class="hero-stars">
+      <span class="stars">★★★★★</span>
+      <span class="star-count">4.9 / 5 · 2,300+ reviews</span>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="hero-product-visual">
+      <div class="coffee-ring ring-1"></div>
+      <div class="coffee-ring ring-2"></div>
+      <div class="coffee-ring ring-3"></div>
+      <div class="product-mockup">
+        <div class="steam-warp">
+          <span></span><span></span><span></span>
+        </div>
+        <div class="product-box-art">
+          <span class="product-coffee-icon">☕</span>
+          <div class="product-name-art">Amazing Slim<em>Caffè<br>Macchiato</em></div>
+          <span class="product-label-art">Premium Instant Coffee</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── PROOF STRIP ── -->
+<div class="proof-strip">
+  <div class="proof-item"><span class="icon">🌟</span> 10,000+ Happy Customers</div>
+  <div class="proof-item"><span class="icon">☕</span> Rich Caffè Macchiato Taste</div>
+  <div class="proof-item"><span class="icon">⚡</span> Ready In 30 Seconds</div>
+  <div class="proof-item"><span class="icon">👜</span> Take It Anywhere</div>
+  <div class="proof-item"><span class="icon">🎁</span> Free Shipping</div>
+</div>
+
+<!-- ── VSL ── -->
+<section class="vsl-section">
+  <div class="vsl-container">
+    <p class="eyebrow eyebrow-light">Watch This First</p>
+    <h2 class="display-heading display-heading-light">See Why Everyone Is<br><em>Obsessed With This Coffee</em></h2>
+    <div class="vsl-frame">
+      <!-- Replace with actual video embed: <iframe src="YOUR_VSL_URL" ...></iframe> -->
+      <div class="vsl-placeholder">
+        <div class="vsl-play-btn">▶</div>
+        <p>Your VSL Video Goes Here</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── PROBLEM ── -->
+<section class="section section-alt">
+  <div class="container">
+    <div class="problem-grid">
+      <div class="reveal">
+        <p class="eyebrow">Sound Familiar?</p>
+        <h2 class="display-heading">Your Mornings Are Busy.<br><em>Your Coffee Shouldn't Be Hard.</em></h2>
+        <p class="body-text">Between the kids, the meetings, the commute, and a hundred other things fighting for your attention — making a real coffee often falls to the very bottom of the list. And that cold, forgotten cup from the office machine? You deserve better than that.</p>
+        <p class="body-text" style="margin-top:1rem;">You love coffee. You just don't have time to make it properly. <strong style="color:var(--caramel);">Until now.</strong></p>
+      </div>
+      <div class="problem-visual reveal">
+        <div class="chaos-cards">
+          <div class="chaos-card" style="animation-delay:0.1s"><span class="cc-icon">⏰</span>Alarm goes off. No time to breathe.</div>
+          <div class="chaos-card" style="animation-delay:0.2s"><span class="cc-icon">📅</span>Back-to-back meetings from 8am.</div>
+          <div class="chaos-card" style="animation-delay:0.3s"><span class="cc-icon">☕</span>Coffee left cold on the counter — again.</div>
+          <div class="chaos-card" style="animation-delay:0.4s"><span class="cc-icon">🏃‍♀️</span>School run, then straight to your desk.</div>
+          <div class="chaos-card" style="animation-delay:0.5s"><span class="cc-icon">💻</span>Three tabs open, one decent cup of coffee — priceless.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── BENEFITS ── -->
+<section class="section">
+  <div class="container">
+    <div style="text-align:center;" class="reveal">
+      <p class="eyebrow">Why Women Love It</p>
+      <h2 class="display-heading" style="margin:0 auto 0.5rem;">Everything You Want<br><em>In One Beautiful Cup</em></h2>
+    </div>
+    <div class="benefits-grid">
+      <div class="benefit-card reveal">
+        <span class="benefit-icon">☕</span>
+        <h3 class="benefit-title">Rich Café Flavor</h3>
+        <p class="benefit-desc">A smooth, bold Caffè Macchiato experience that tastes like your favorite coffee shop — not like a compromise.</p>
+      </div>
+      <div class="benefit-card reveal">
+        <span class="benefit-icon">⚡</span>
+        <h3 class="benefit-title">30-Second Prep</h3>
+        <p class="benefit-desc">Open, pour into hot water, stir. That's it. Your whole coffee moment, done before the kids finish breakfast.</p>
+      </div>
+      <div class="benefit-card reveal">
+        <span class="benefit-icon">🚫</span>
+        <h3 class="benefit-title">No Machine Needed</h3>
+        <p class="benefit-desc">No espresso machine. No pods. No messy cleanup. Just a sachet, hot water, and a mug you love.</p>
+      </div>
+      <div class="benefit-card reveal">
+        <span class="benefit-icon">👜</span>
+        <h3 class="benefit-title">Goes Where You Go</h3>
+        <p class="benefit-desc">Tuck it in your handbag, desk drawer, or travel bag. Hotel room, office, co-working space — your ritual travels with you.</p>
+      </div>
+      <div class="benefit-card reveal">
+        <span class="benefit-icon">🌅</span>
+        <h3 class="benefit-title">Sets The Tone</h3>
+        <p class="benefit-desc">A proper morning ritual signals to your brain: today starts well. One small moment that changes the feel of everything that follows.</p>
+      </div>
+      <div class="benefit-card reveal">
+        <span class="benefit-icon">💛</span>
+        <h3 class="benefit-title">A Ritual You'll Keep</h3>
+        <p class="benefit-desc">Because it's genuinely delicious and genuinely fast, you'll actually look forward to it — morning after morning.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FEATURE STRIP ── -->
+<div class="feature-strip">
+  <div class="feature-strip-inner">
+    <div class="feature-item"><span class="fi-icon">✅</span> No Artificial Wait</div>
+    <div class="feature-item"><span class="fi-icon">✅</span> Rich Macchiato Blend</div>
+    <div class="feature-item"><span class="fi-icon">✅</span> Convenient Sachets</div>
+    <div class="feature-item"><span class="fi-icon">✅</span> No Machine Required</div>
+    <div class="feature-item"><span class="fi-icon">✅</span> Travel Friendly</div>
+    <div class="feature-item"><span class="fi-icon">✅</span> Loved Worldwide</div>
+  </div>
+</div>
+
+<!-- ── HOW IT WORKS ── -->
+<section class="section section-dark">
+  <div class="container">
+    <div style="text-align:center;" class="reveal">
+      <p class="eyebrow eyebrow-light">So Ridiculously Easy</p>
+      <h2 class="display-heading display-heading-light">Four Steps To<br><em>Your Perfect Morning</em></h2>
+    </div>
+    <div class="steps-row">
+      <div class="step reveal">
+        <div class="step-num"><span class="step-icon">📦</span></div>
+        <h4 class="step-title">Open</h4>
+        <p class="step-desc">Tear open one Amazing Slim Caffè Macchiato sachet.</p>
+      </div>
+      <div class="step reveal">
+        <div class="step-num"><span class="step-icon">☕</span></div>
+        <h4 class="step-title">Pour</h4>
+        <p class="step-desc">Empty the sachet into your favourite mug.</p>
+      </div>
+      <div class="step reveal">
+        <div class="step-num"><span class="step-icon">♨️</span></div>
+        <h4 class="step-title">Add Water</h4>
+        <p class="step-desc">Pour in hot water and give it a quick stir.</p>
+      </div>
+      <div class="step reveal">
+        <div class="step-num"><span class="step-icon">😍</span></div>
+        <h4 class="step-title">Enjoy</h4>
+        <p class="step-desc">Sip. Smile. Conquer your day.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── PRODUCT FEATURE ── -->
+<section class="section">
+  <div class="container">
+    <div class="product-feature-grid">
+      <div class="product-feature-img reveal">
+        <div class="product-center-art">
+          <span class="big-icon">☕</span>
+          <div class="art-name">Amazing Slim<em>Caffè Macchiato</em></div>
+          <p class="art-sub">Premium Instant Coffee · IAMWORLDWIDE</p>
+        </div>
+      </div>
+      <div class="reveal">
+        <p class="eyebrow">The Product</p>
+        <h2 class="display-heading">Crafted For Women<br><em>Who Refuse To Settle</em></h2>
+        <p class="body-text">Amazing Slim Caffè Macchiato was created for the woman who loves great coffee but lives a great life that doesn't always leave time for it. Rich flavor. Instant convenience. A ritual that fits around you — not the other way around.</p>
+        <ul class="feature-list">
+          <li class="feature-list-item"><span class="fl-check">✓</span>Smooth, bold Caffè Macchiato blend you'll crave every single morning</li>
+          <li class="feature-list-item"><span class="fl-check">✓</span>Individual sachets — perfectly portioned, zero waste, zero mess</li>
+          <li class="feature-list-item"><span class="fl-check">✓</span>Ready in under thirty seconds — no machine, no pods, no drama</li>
+          <li class="feature-list-item"><span class="fl-check">✓</span>Compact enough to keep in your desk drawer, gym bag, or carry-on</li>
+          <li class="feature-list-item"><span class="fl-check">✓</span>The morning ritual you'll genuinely look forward to</li>
+        </ul>
+        <div style="margin-top:2.5rem;">
+          <a href="#order" class="btn-primary">Order Now — Start Your Ritual →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── TESTIMONIALS ── -->
+<section class="section section-alt">
+  <div class="container">
+    <div style="text-align:center;" class="reveal">
+      <p class="eyebrow">Real Women. Real Results.</p>
+      <h2 class="display-heading">They Were Skeptical Too.<br><em>Until the First Sip.</em></h2>
+    </div>
+    <div class="testimonials-grid">
+
+      <div class="testi-card reveal">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"I'm a mom of three and honestly thought I'd never have a proper coffee moment again. This changed everything. Thirty seconds. Done. And it tastes incredible — like an actual café macchiato."</p>
+        <div class="testi-author">
+          <div class="testi-avatar" style="background:#fce8e8;">👩‍👧</div>
+          <div>
+            <p class="testi-name">Maria R.</p>
+            <p class="testi-role">Mom of 3 · Manila</p>
+            <span class="testi-verified">✓ Verified Purchase</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="testi-card reveal">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"I travel for work constantly and keeping these sachets in my bag has been a total game-changer. Hotel room? Sorted. Conference? Sorted. I never miss my morning coffee anymore."</p>
+        <div class="testi-author">
+          <div class="testi-avatar" style="background:#e8eefe;">👩‍💼</div>
+          <div>
+            <p class="testi-name">Christine L.</p>
+            <p class="testi-role">Marketing Executive · Cebu</p>
+            <span class="testi-verified">✓ Verified Purchase</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="testi-card reveal">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"As someone who works from home, my morning ritual is everything. I make this before I open my laptop — it's my signal that the day is starting well. I genuinely look forward to it every single morning."</p>
+        <div class="testi-author">
+          <div class="testi-avatar" style="background:#e8feee;">🧑‍💻</div>
+          <div>
+            <p class="testi-name">Jana P.</p>
+            <p class="testi-role">Freelance Designer · Remote</p>
+            <span class="testi-verified">✓ Verified Purchase</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- More social proof numbers -->
+    <div style="display:flex;gap:3rem;justify-content:center;margin-top:4rem;flex-wrap:wrap;" class="reveal">
+      <div style="text-align:center;">
+        <div style="font-family:'Cormorant Garamond',serif;font-size:3rem;font-weight:700;color:var(--caramel);">10K+</div>
+        <div style="font-size:0.78rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted-text);">Happy Customers</div>
+      </div>
+      <div style="text-align:center;">
+        <div style="font-family:'Cormorant Garamond',serif;font-size:3rem;font-weight:700;color:var(--caramel);">4.9★</div>
+        <div style="font-size:0.78rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted-text);">Average Rating</div>
+      </div>
+      <div style="text-align:center;">
+        <div style="font-family:'Cormorant Garamond',serif;font-size:3rem;font-weight:700;color:var(--caramel);">30s</div>
+        <div style="font-size:0.78rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted-text);">Prep Time</div>
+      </div>
+      <div style="text-align:center;">
+        <div style="font-family:'Cormorant Garamond',serif;font-size:3rem;font-weight:700;color:var(--caramel);">1</div>
+        <div style="font-size:0.78rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted-text);">Sachet = Perfect Cup</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── ORDER ── -->
+<section class="order-section" id="order">
+  <div class="container">
+    <div class="reveal">
+      <p class="eyebrow eyebrow-light">Ready To Start?</p>
+      <h2 class="display-heading display-heading-light">Your Morning Ritual<br><em>Is One Click Away</em></h2>
+      <p class="body-text body-text-light" style="margin:0 auto;">Join thousands of busy women who refused to skip their coffee moment — and discovered that the best mornings start with Amazing Slim Caffè Macchiato.</p>
+    </div>
+
+    <div class="order-box reveal">
+      <div style="font-size:3rem;margin-bottom:0.8rem;">☕</div>
+      <h3 class="order-product-name">Amazing Slim <em>Caffè Macchiato</em></h3>
+      <p class="order-sub">Premium Instant Coffee · Individual Sachets · Ships Free</p>
+      <div class="price-row">
+        <div class="price-main">ORDER NOW</div>
+        <div class="price-badge">Free Shipping</div>
+      </div>
+      <a href="#" class="btn-order">Yes — I Want My Morning Ritual →</a>
+      <a href="#" class="btn-order" style="background:transparent;border:1px solid rgba(184,115,42,0.4);box-shadow:none;color:rgba(247,237,216,0.7);font-size:0.82rem;padding:0.9rem 2rem;margin-top:0;">Try A Starter Pack First</a>
+      <div class="order-guarantee">
+        <span>🔒</span> Secure Checkout · Safe &amp; Easy Ordering
+      </div>
+      <div class="order-trust-row">
+        <div class="order-trust-item">✓ Free Shipping</div>
+        <div class="order-trust-item">✓ Authentic Product</div>
+        <div class="order-trust-item">✓ Customer Support</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FAQ ── -->
+<section class="section">
+  <div class="container" style="max-width:760px;">
+    <div style="text-align:center;" class="reveal">
+      <p class="eyebrow">Got Questions?</p>
+      <h2 class="display-heading">Everything You<br><em>Need To Know</em></h2>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item">
+        <div class="faq-q">How do I prepare Amazing Slim Caffè Macchiato? <span class="arrow">+</span></div>
+        <div class="faq-a">Simply tear open one sachet, empty the contents into your favourite mug, add hot water, and give it a quick stir. Your Caffè Macchiato is ready in under 30 seconds — no machine, no pods, no mess.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Can I take it to work or while travelling? <span class="arrow">+</span></div>
+        <div class="faq-a">Absolutely. The individual sachets are designed to slip into a bag, desk drawer, gym kit, or carry-on with ease. Wherever you have access to hot water, you can enjoy your favourite coffee ritual.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">What does it taste like? <span class="arrow">+</span></div>
+        <div class="faq-a">Amazing Slim Caffè Macchiato delivers a rich, smooth, bold coffee flavor with the classic macchiato character — creamy and full-bodied. Customers consistently say it tastes like a real café experience, not a typical instant coffee.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Do I need any special equipment? <span class="arrow">+</span></div>
+        <div class="faq-a">None at all. No espresso machine, no French press, no pods or capsules. All you need is a mug and access to hot water. That simplicity is exactly the point.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Is there a satisfaction guarantee? <span class="arrow">+</span></div>
+        <div class="faq-a">We want you to love your Amazing Slim Caffè Macchiato experience. Please reach out to our customer support team with any questions or concerns — we're here to help.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">How long does shipping take? <span class="arrow">+</span></div>
+        <div class="faq-a">Shipping times depend on your location. Free shipping is available on all orders. You'll receive tracking details once your order has been dispatched so you know exactly when your first coffee ritual arrives.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FINAL CTA BANNER ── -->
+<section style="background:linear-gradient(135deg,var(--mahogany),var(--espresso));padding:5rem 5%;text-align:center;border-top:1px solid rgba(184,115,42,0.2);">
+  <div class="container">
+    <p class="eyebrow eyebrow-light reveal">Don't Put It Off</p>
+    <h2 class="display-heading display-heading-light reveal" style="margin:0 auto 1.2rem;">Your Best Morning<br><em>Starts Today.</em></h2>
+    <p class="body-text body-text-light reveal" style="margin:0 auto 2.5rem;">30 seconds. One sachet. The rich Caffè Macchiato moment you've been skipping.<br>It's time to stop skipping it.</p>
+    <a href="#order" class="btn-primary reveal" style="font-size:1rem;padding:1.1rem 3rem;">Order Amazing Slim Caffè Macchiato →</a>
+    <div style="margin-top:1.5rem;font-size:0.78rem;color:rgba(247,237,216,0.3);letter-spacing:0.08em;" class="reveal">Free Shipping · Authentic Product · Trusted by 10,000+ Customers</div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="footer-logo">Amazing Slim <em>Caffè Macchiato</em></div>
+  <div class="footer-links">
+    <a href="#">Privacy Policy</a>
+    <a href="#">Terms of Service</a>
+    <a href="#">Contact Us</a>
+    <a href="#">Shipping Info</a>
+    <a href="#">FAQ</a>
+  </div>
+  <p class="footer-disclaimer">
+    © 2024 IAMWORLDWIDE Corporation. All rights reserved. Amazing Slim Caffè Macchiato is a premium instant coffee beverage. Results and experiences described are individual and may vary. This product is not intended to diagnose, treat, cure, or prevent any disease. All claims refer to lifestyle, taste, and convenience only. This page complies with Meta advertising policies.
+  </p>
+</footer>
+
+<!-- ── STICKY CTA ── -->
+<div class="sticky-cta">
+  <div class="sticky-cta-text">Amazing Slim <span>Caffè Macchiato</span><br>Ready in 30 seconds ☕</div>
+  <a href="#order" class="sticky-cta-btn">Order Now →</a>
+</div>
+
+<!-- ── SCRIPTS ── -->
+<script>
+// FAQ Accordion
+document.querySelectorAll('.faq-q').forEach(q => {
+  q.addEventListener('click', () => {
+    const item = q.closest('.faq-item');
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item.open').forEach(el => el.classList.remove('open'));
+    if (!isOpen) item.classList.add('open');
+  });
+});
+
+// Scroll Reveal
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver(entries => {
+  entries.forEach((entry, i) => {
+    if (entry.isIntersecting) {
+      // stagger siblings
+      const siblings = [...entry.target.parentElement.querySelectorAll('.reveal')];
+      const idx = siblings.indexOf(entry.target);
+      entry.target.style.transitionDelay = (idx * 0.08) + 's';
+      entry.target.classList.add('visible');
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+reveals.forEach(el => observer.observe(el));
+
+// Hide sticky CTA when order section is visible
+const orderSection = document.getElementById('order');
+const stickyCta = document.querySelector('.sticky-cta');
+const stickyObserver = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    stickyCta.style.opacity = entry.isIntersecting ? '0' : '1';
+    stickyCta.style.pointerEvents = entry.isIntersecting ? 'none' : 'all';
+  });
+}, { threshold: 0.2 });
+if (orderSection && stickyCta) stickyObserver.observe(orderSection);
+</script>
+</body>
+</html>
